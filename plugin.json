@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "jimothy",
+  "displayName": "The Book of Jimothy",
+  "version": "1.0.0",
+  "description": "Software-building rules from The Book of Jimothy. Plan, argue, validate.",
+  "author": {
+    "name": "Jim Drury",
+    "url": "https://github.com/jimdrury"
+  },
+  "homepage": "https://github.com/jimdrury/The-book-of-jimothy",
+  "repository": "https://github.com/jimdrury/The-book-of-jimothy",
+  "keywords": ["jimothy", "software", "readability", "code-review"]
+}
