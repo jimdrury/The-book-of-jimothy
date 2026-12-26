@@ -1,0 +1,13 @@
+diff --git a/dist/lib/classifier.js b/dist/lib/classifier.js
+index c62adc911dded0bb4fed69e0049369e3baaaac9d..dc8acd94d38bf4435e97f1285b05b95a6c8e6a81 100644
+--- a/dist/lib/classifier.js
++++ b/dist/lib/classifier.js
+@@ -224,7 +224,7 @@ export async function classifyWithAI(evalResultDir, evalName, experimentName) {
+         }),
+     };
+     await generateText({
+-        model: gateway('anthropic/claude-haiku-4-5-20251001'),
++        model: gateway('zai/glm-5.3-flash'),
+         instructions: CLASSIFIER_SYSTEM_PROMPT,
+         prompt: `Classify the failure for eval "${evalName}" (experiment: ${experimentName}). Use the exploration tools to investigate, then call classify() with your verdict.`,
+         tools: allTools,

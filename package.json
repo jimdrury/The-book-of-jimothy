@@ -1,0 +1,18 @@
+{
+  "name": "the-book-of-jimothy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest --reporter=verbose",
+    "eval:dry": "agent-eval without-skill --dry",
+    "eval": "mkdir -p results && agent-eval run without-skill with-skill",
+    "eval:trigger": "mkdir -p results && agent-eval run trigger",
+    "eval:playground": "mkdir -p results && agent-eval playground"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vercel/agent-eval": "^3.0.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
