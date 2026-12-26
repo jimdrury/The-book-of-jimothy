@@ -5,7 +5,7 @@ description: Software-building rules from The Book of Jimothy. Use when planning
 
 # The Book of Jimothy
 
-Plan, argue, validate. We don't write code for a computer, we write it for the next person reading it.
+We don't write code for a computer, we write it for the next person reading it.
 
 ## Readability
 
