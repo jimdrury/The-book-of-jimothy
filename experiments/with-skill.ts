@@ -4,7 +4,7 @@ import { baseConfig, installJimothySkill } from "./shared.ts";
 
 const config: ExperimentConfig = {
   ...baseConfig,
-  evals: (name) => !name.startsWith("trigger-"),
+  evals: (name) => !name.startsWith("trigger-") && !name.startsWith("holdout-"),
   setup: installJimothySkill,
 };
 

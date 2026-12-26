@@ -6,6 +6,7 @@
     "test": "vitest --reporter=verbose",
     "eval:dry": "agent-eval without-skill --dry",
     "eval": "mkdir -p results && agent-eval run without-skill with-skill",
+    "eval:holdout": "mkdir -p results && agent-eval run holdout-without-skill holdout-with-skill",
     "eval:trigger": "mkdir -p results && agent-eval run trigger",
     "eval:playground": "mkdir -p results && agent-eval playground"
   },

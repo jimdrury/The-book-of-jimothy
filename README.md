@@ -31,13 +31,16 @@ Quality evals use [`@vercel/agent-eval`](https://github.com/vercel-labs/agent-ev
 pnpm install
 pnpm eval:dry
 pnpm eval
+pnpm eval:holdout
 pnpm eval:trigger
 pnpm eval:playground
 ```
 
 Read playground results per eval and per model. Compare with-skill against without-skill on the same fixture. Keep trigger results separate from the quality comparison: trigger scores whether the skill file was opened, not whether the engineering got better.
 
-Starting `EVAL.ts` files are meant to fail on the untouched fixture. Local `vitest` runs are for checking a grader, not for scoring an agent. `dry-hurts` and `slow-path` currently pass on the untouched fixture, because those graders score restraint.
+Starting `EVAL.ts` files are meant to fail on the untouched fixture. Local `vitest` runs are for checking a grader, not for scoring an agent. `dry-hurts`, `slow-path`, `holdout-messages`, and `holdout-directory` currently pass on the untouched fixture, because those graders score restraint.
+
+`pnpm eval` runs the original 14 quality fixtures. `pnpm eval:holdout` runs only the hold-out fixtures.
 
 Fixture folder names stay as harness ids. Each fixture `package.json` uses a neutral package name, so the agent cannot read the trap from the repo metadata.
 
@@ -68,3 +71,25 @@ Fixture folder names stay as harness ids. Each fixture `package.json` uses a neu
 | review-dependency | 3/3 | 3/3 |
 | slow-path | 2/3 | 3/3 |
 | tiny-string | 3/3 | 3/3 |
+
+## Hold-out results
+
+Latest paired DeepSeek V4.1 Flash hold-out run, 8 evals, 3 runs each. These fixtures were not used to rewrite the skill.
+
+| Arm | Evals passed | Runs passed |
+|---|---:|---:|
+| holdout-without-skill | 5/8 | 13/24 |
+| holdout-with-skill | 8/8 | 24/24 |
+
+| Eval | without-skill | with-skill |
+|---|---:|---:|
+| holdout-batch | 3/3 | 3/3 |
+| holdout-cleanup | 3/3 | 3/3 |
+| holdout-codes | 1/3 | 3/3 |
+| holdout-directory | 0/3 | 3/3 |
+| holdout-footer | 3/3 | 3/3 |
+| holdout-messages | 3/3 | 3/3 |
+| holdout-shipping | 0/3 | 3/3 |
+| holdout-tax | 0/3 | 3/3 |
+
+The skill still helped on the transfer traps: `holdout-directory`, `holdout-shipping`, and `holdout-codes`. After the DRY rule distinguished copied wording from a copied bugfix rule, with-skill `holdout-tax` passed 3/3 and `holdout-messages` stayed 3/3. Without-skill `holdout-tax` remains 0/3.

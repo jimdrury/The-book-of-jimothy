@@ -36,8 +36,9 @@ If you notice dead code or stray generated files while doing a small requested c
 - Keep related code colocated.
 - Use filenames that say what the file does.
 - Be DRY only when the shared helper stays easier to read than the duplicated wording.
-- Similar-looking units are not a request to extract a helper.
-- Keep wording in the unit that owns it when a shared helper would make the next reader hunt for the actual text.
+- Similar-looking copy is not a request to extract a helper.
+- Keep distinct wording in the unit that owns it when a shared helper would make the next reader hunt for the actual text.
+- If the same rule is copied in more than one place, and a bugfix requires editing those copies, put the rule in one helper and update the callers. Patching every copy leaves the next person with the same duplication.
 - If the user asked only to keep existing journeys working, leave working formatters alone unless a change is required.
 - Follow the repo's established patterns. If a pattern swallows errors or is otherwise broken, flag it and do not copy the break.
 - Do not assume a pattern from one framework is right in another.
