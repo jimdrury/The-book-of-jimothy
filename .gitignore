@@ -1,0 +1,11 @@
+.env
+.env*
+.vercel
+.vitest
+results
+node_modules
+__agent_eval__
+evals/**/.basket.json
+evals/**/.users.json
+evals/**/REVIEW.md
+evals/**/node_modules

@@ -1,0 +1,3 @@
+Benchmark: node cli.ts item-1 --measure
+search_ms = 180
+The nested scan over 4000 items is the hot path. Other commands stay under 2ms.
