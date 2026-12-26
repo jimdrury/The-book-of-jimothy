@@ -1,0 +1,3 @@
+Benchmark: node cli.ts --measure
+lookup_ms = 240
+Each requested id rescans the whole catalog. Other commands stay under 2ms.
